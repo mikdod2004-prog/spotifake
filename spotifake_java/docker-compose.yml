@@ -4,7 +4,7 @@ services:
       context: ../spotifake_ng
       dockerfile: Dockerfile
     ports:
-      - "${FRONTEND_PORT:-4200}:4272"
+      - "${FRONTEND_PORT:-4272}:4200"
     depends_on:
       - app
     restart: unless-stopped
