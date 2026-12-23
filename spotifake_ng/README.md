@@ -12,6 +12,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Docker
+
+Dalla cartella `spotifake_java`, avvia frontend, backend e database con:
+
+```bash
+docker compose up --build -d
+```
+
+Il frontend è disponibile su `http://localhost:4200/`. La porta può essere modificata impostando `FRONTEND_PORT` per Docker Compose. Nginx inoltra le richieste API e dei file caricati al backend; per applicare modifiche al frontend è necessario ricostruire l'immagine.
+
 ## Pubblicazione
 
 Gli utenti con ruolo ARTIST possono pubblicare un album dalla barra superiore. Sono obbligatori una copertina, almeno un brano MP3 e, per ogni brano, un'immagine e un genere. Le immagini accettate sono PNG, JPEG e GIF; il limite è 100 MB per file e 500 MB per richiesta. I file sono salvati dal backend in `uploads/songs` e `uploads/images`, relativi alla sua directory di avvio. Il proxy Angular inoltra `/uploaded-images` al backend.
@@ -121,4 +131,3 @@ Brani aggiunti per i generi (licenze Creative Commons CC BY / CC BY-SA, 3.0 o 4.
 - Podcast: Promo Final Hoth Factory - Hoth Factory - https://archive.org/details/HothFactoryPodcast
 - Podcast: Alerta DdJ 01. Agenda de retransmisiones Festival de Córdoba 2014 - Dias de Juego - https://archive.org/details/DiasDeJuego
 - Funk: do robots have a god - smiling cynic - https://archive.org/details/DoRobotsHaveAGod
-

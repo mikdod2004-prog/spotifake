@@ -1,4 +1,14 @@
 services:
+  frontend:
+    build:
+      context: ../spotifake_ng
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+
   app:
     container_name: vibe
     build:
