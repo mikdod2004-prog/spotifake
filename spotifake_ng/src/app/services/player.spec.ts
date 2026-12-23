@@ -8,6 +8,7 @@ class FakeAudio extends EventTarget {
   paused = true;
   currentTime = 0;
   duration = 90;
+  volume = 1;
   play = vi.fn((): Promise<void> => {
     this.paused = false;
     this.dispatchEvent(new Event('play'));
@@ -48,6 +49,17 @@ describe('PlayerService', () => {
     player.play(song);
     expect(player.playing()).toBe(true);
     expect(audio.currentTime).toBe(45);
+  });
+
+  it('changes the audio volume and clamps it to the supported range', () => {
+    player.setVolume(0.4);
+    expect(audio.volume).toBe(0.4);
+    expect(player.volume()).toBe(0.4);
+
+    player.setVolume(2);
+    expect(audio.volume).toBe(1);
+    player.setVolume(-1);
+    expect(audio.volume).toBe(0);
   });
 
   it('reports playback failures and clears the error for another song', async () => {

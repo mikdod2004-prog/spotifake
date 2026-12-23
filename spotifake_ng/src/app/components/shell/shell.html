@@ -4,7 +4,7 @@
     <nav>
       <a routerLink="/home" routerLinkActive="active">Home</a>
       <a routerLink="/playlist" routerLinkActive="active">
-        Playlist
+        i tuoi like
         @if (likes.liked().length) {
           <span class="badge">{{ likes.liked().length }}</span>
         }
@@ -52,9 +52,16 @@
         <input type="range" min="0" [max]="player.length() || 0" step="1" [value]="player.position()" (input)="onSeek($event)" />
         <span class="muted">{{ formatSeconds(player.length()) }}</span>
       </div>
-      <button class="icon-btn" [class.liked]="likes.isLiked(song)" type="button" (click)="likes.toggle(song)" aria-label="Mi piace">
-        {{ likes.isLiked(song) ? '♥' : '♡' }}
-      </button>
+      <div class="player-actions">
+        <label class="player-volume">
+          <span aria-hidden="true">{{ player.volume() === 0 ? '🔇' : '🔊' }}</span>
+          <input type="range" min="0" max="1" step="0.05" [value]="player.volume()"
+                 (input)="onVolumeChange($event)" aria-label="Volume" />
+        </label>
+        <button class="icon-btn" [class.liked]="likes.isLiked(song)" type="button" (click)="likes.toggle(song)" aria-label="Mi piace">
+          {{ likes.isLiked(song) ? '♥' : '♡' }}
+        </button>
+      </div>
     } @else {
       @if (player.error(); as error) {
         <span class="field-error" role="alert">{{ error }}</span>

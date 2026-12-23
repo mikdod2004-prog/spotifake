@@ -33,4 +33,8 @@ export class Shell implements OnInit {
   onSeek(event: Event): void {
     this.player.seek(Number((event.target as HTMLInputElement).value));
   }
+
+  onVolumeChange(event: Event): void {
+    this.player.setVolume(Number((event.target as HTMLInputElement).value));
+  }
 }

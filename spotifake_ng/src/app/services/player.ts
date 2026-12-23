@@ -21,6 +21,7 @@ export class PlayerService {
   playing = signal(false);
   position = signal(0);
   length = signal(0);
+  volume = signal(1);
   error = signal<string | null>(null);
   pendingSeconds = signal(0);
 
@@ -105,6 +106,13 @@ export class PlayerService {
     if (Number.isFinite(seconds) && this.length() > 0) {
       this.audio.currentTime = Math.max(0, Math.min(seconds, this.length()));
     }
+  }
+
+  setVolume(volume: number): void {
+    if (!Number.isFinite(volume)) return;
+    const value = Math.max(0, Math.min(volume, 1));
+    this.audio.volume = value;
+    this.volume.set(value);
   }
 
   stop(): void {
