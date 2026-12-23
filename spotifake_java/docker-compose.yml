@@ -4,7 +4,7 @@ services:
       context: ../spotifake_ng
       dockerfile: Dockerfile
     ports:
-      - "${FRONTEND_PORT:-4200}:80"
+      - "${FRONTEND_PORT:-4200}:4210"
     depends_on:
       - app
     restart: unless-stopped
@@ -15,7 +15,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "${SERVER_PORT:-8080}:8080"
+      - "${SERVER_PORT:-8080}:8090"
     environment:
       SERVER_PORT: 8080
       DB_URL: jdbc:postgresql://db:5432/spotifake
